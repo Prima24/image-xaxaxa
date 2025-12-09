@@ -1,0 +1,32 @@
+no_metadata = true
+ae = "/app/flux/ae.safetensors"
+clip_l = "/app/flux/clip_l.safetensors"
+t5xxl = "/app/flux/t5xxl_fp16.safetensors"
+t5xxl_max_token_length = 512
+
+pretrained_model_name_or_path = "/app/flux/unet.safetensors"
+train_batch_size = 4
+unet_lr = 0.00008
+text_encoder_lr = [0.000008, 0.000008]
+optimizer_type = "Lion"
+optimizer_args = ["weight_decay=0.005", "betas=(0.9,0.99)"]
+lr_scheduler = "cosine"
+max_train_steps = 500
+gradient_accumulation_steps = 2
+gradient_checkpointing = true
+mixed_precision = "bf16"
+network_module = "networks.lora_flux"
+network_dim = 128
+network_alpha = 64
+
+[sampling]
+sample_sampler = "euler_a"
+guidance_scale = 12.0
+resolution = "1024,1024"
+steps = 45
+negative_prompt = "messy lines, blurry, bad anatomy"
+
+output_dir = "/app/outputs"
+output_name = "flux_manga"
+save_model_as = "safetensors"
+save_every_n_epochs = 10

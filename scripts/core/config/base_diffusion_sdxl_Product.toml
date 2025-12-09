@@ -1,0 +1,20 @@
+pretrained_model_name_or_path = "femboysLover/RealisticStockPhoto-fp16"
+resolution = "1024,1024"
+train_batch_size = 6
+unet_lr = 0.00008
+text_encoder_lr = [0.000008, 0.000008]
+optimizer_type = "AdamW8Bit"
+lr_scheduler = "cosine"
+max_train_steps = 500
+gradient_accumulation_steps = 1
+gradient_checkpointing = true
+mixed_precision = "bf16"
+network_module = "networks.lora_sdxl"
+network_dim = 128
+network_alpha = 128
+
+[sampling]
+sample_sampler = "euler_a"
+guidance_scale = 8.0
+steps = 40
+negative_prompt = "bad lighting, watermark, blurry, artifacts"

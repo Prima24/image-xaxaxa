@@ -1,0 +1,20 @@
+pretrained_model_name_or_path = "SG161222/RealVisXL_V4.0"
+resolution = "1024,1024"
+train_batch_size = 6
+unet_lr = 0.0001
+text_encoder_lr = [0.00001, 0.00001]
+optimizer_type = "AdamW8Bit"
+lr_scheduler = "cosine"
+max_train_steps = 600
+gradient_accumulation_steps = 1
+gradient_checkpointing = true
+mixed_precision = "bf16"
+network_module = "networks.lora_sdxl"
+network_dim = 128
+network_alpha = 64
+
+[sampling]
+sample_sampler = "dpmpp_2m"
+guidance_scale = 7.5
+steps = 50
+negative_prompt = "bad anatomy, extra fingers, deformed face, blurry"
